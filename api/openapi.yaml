@@ -1,0 +1,715 @@
+openapi: 3.0.0
+info:
+  title: Users API
+  description: Application Programming Interface for user related entities
+  version: 1.0.0
+servers:
+- url: "http://{environment}:{port}/v1/"
+  variables:
+    environment:
+      default: localhost
+      enum:
+      - localhost
+    port:
+      default: "3000"
+security:
+- Bearer: []
+tags:
+- name: Accounts
+  description: Accounts related endpoints
+- name: Companies
+  description: Endpoints for companies
+- name: Workers
+  description: All endpoint related to employees or freelancers
+paths:
+  /accounts:
+    get:
+      tags:
+      - Accounts
+      description: Get list of accounts
+      operationId: getAccounts
+      parameters:
+      - name: offset
+        in: query
+        description: The number of items to skip before starting to collect the result
+          set
+        required: false
+        style: form
+        explode: true
+        schema:
+          type: integer
+      - name: limit
+        in: query
+        description: The numbers of items to return
+        required: false
+        style: form
+        explode: true
+        schema:
+          type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AccountsResponse'
+                x-content-type: application/json
+        "401":
+          description: Access token is missing or invalid
+        "404":
+          description: Entity not found
+        "4XX":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/inline_response_4XX'
+        "5XX":
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/inline_response_5XX'
+      x-eov-operation-handler: core/controllers/AccountsController
+      x-swagger-router-controller: Accounts
+    post:
+      tags:
+      - Accounts
+      description: Create a new account entity
+      operationId: createAccount
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AccountsRequest'
+        required: true
+      responses:
+        "201":
+          description: Entity created or OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/inline_response_201'
+        "401":
+          description: Access token is missing or invalid
+        "4XX":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/inline_response_4XX'
+        "5XX":
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/inline_response_5XX'
+      security: []
+      x-eov-operation-handler: core/controllers/AccountsController
+      x-swagger-router-controller: Accounts
+  /accounts/{id}:
+    get:
+      tags:
+      - Accounts
+      description: Get account details
+      operationId: getAccount
+      parameters:
+      - name: id
+        in: path
+        required: true
+        style: simple
+        explode: false
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountsResponse'
+        "401":
+          description: Access token is missing or invalid
+        "404":
+          description: Entity not found
+        "4XX":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/inline_response_4XX'
+        "5XX":
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/inline_response_5XX'
+      x-eov-operation-handler: core/controllers/AccountsController
+      x-swagger-router-controller: Accounts
+    patch:
+      tags:
+      - Accounts
+      description: Update an account object
+      operationId: updateAccount
+      parameters:
+      - name: id
+        in: path
+        required: true
+        style: simple
+        explode: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Accounts'
+        required: true
+      responses:
+        "200":
+          description: Entity created or OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/inline_response_201'
+        "401":
+          description: Access token is missing or invalid
+        "404":
+          description: Entity not found
+        "4XX":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/inline_response_4XX'
+        "5XX":
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/inline_response_5XX'
+      x-eov-operation-handler: core/controllers/UsersController
+      x-swagger-router-controller: Accounts
+  /companies:
+    get:
+      tags:
+      - Companies
+      description: Get list of companies
+      operationId: getCompanies
+      parameters:
+      - name: offset
+        in: query
+        description: The number of items to skip before starting to collect the result
+          set
+        required: false
+        style: form
+        explode: true
+        schema:
+          type: integer
+      - name: limit
+        in: query
+        description: The numbers of items to return
+        required: false
+        style: form
+        explode: true
+        schema:
+          type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Companies'
+                x-content-type: application/json
+        "401":
+          description: Access token is missing or invalid
+        "404":
+          description: Entity not found
+        "4XX":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/inline_response_4XX'
+        "5XX":
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/inline_response_5XX'
+      x-eov-operation-handler: core/controllers/CompaniesController
+      x-swagger-router-controller: Companies
+    post:
+      tags:
+      - Companies
+      description: Create a new company entity
+      operationId: createCompany
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Companies'
+        required: true
+      responses:
+        "201":
+          description: Entity created or OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/inline_response_201'
+        "401":
+          description: Access token is missing or invalid
+        "4XX":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/inline_response_4XX'
+        "5XX":
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/inline_response_5XX'
+      x-eov-operation-handler: core/controllers/CompaniesController
+      x-swagger-router-controller: Companies
+  /companies/{id}:
+    get:
+      tags:
+      - Companies
+      description: Get company details
+      operationId: getCompany
+      parameters:
+      - name: id
+        in: path
+        required: true
+        style: simple
+        explode: false
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Companies'
+        "401":
+          description: Access token is missing or invalid
+        "404":
+          description: Entity not found
+        "4XX":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/inline_response_4XX'
+        "5XX":
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/inline_response_5XX'
+      x-eov-operation-handler: core/controllers/CompaniesController
+      x-swagger-router-controller: Companies
+    patch:
+      tags:
+      - Companies
+      description: Update a company object
+      operationId: updateCompany
+      parameters:
+      - name: id
+        in: path
+        required: true
+        style: simple
+        explode: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Companies'
+        required: true
+      responses:
+        "200":
+          description: Entity created or OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/inline_response_201'
+        "401":
+          description: Access token is missing or invalid
+        "404":
+          description: Entity not found
+        "4XX":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/inline_response_4XX'
+        "5XX":
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/inline_response_5XX'
+      x-eov-operation-handler: core/controllers/CompaniesController
+      x-swagger-router-controller: Companies
+  /workers:
+    get:
+      tags:
+      - Workers
+      description: Get list of workers
+      operationId: getWorkers
+      parameters:
+      - name: offset
+        in: query
+        description: The number of items to skip before starting to collect the result
+          set
+        required: false
+        style: form
+        explode: true
+        schema:
+          type: integer
+      - name: limit
+        in: query
+        description: The numbers of items to return
+        required: false
+        style: form
+        explode: true
+        schema:
+          type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/WorkersResponse'
+                x-content-type: application/json
+        "401":
+          description: Access token is missing or invalid
+        "404":
+          description: Entity not found
+        "4XX":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/inline_response_4XX'
+        "5XX":
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/inline_response_5XX'
+      x-eov-operation-handler: core/controllers/WorkersController
+      x-swagger-router-controller: Workers
+    post:
+      tags:
+      - Workers
+      description: Create a new worker entity
+      operationId: createWorker
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WorkersRequest'
+        required: true
+      responses:
+        "201":
+          description: Entity created or OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/inline_response_201'
+        "401":
+          description: Access token is missing or invalid
+        "4XX":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/inline_response_4XX'
+        "5XX":
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/inline_response_5XX'
+      x-eov-operation-handler: core/controllers/WorkerController
+      x-swagger-router-controller: Workers
+  /workers/{id}:
+    get:
+      tags:
+      - Workers
+      description: Get worker details
+      operationId: getWorker
+      parameters:
+      - name: id
+        in: path
+        required: true
+        style: simple
+        explode: false
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkersResponse'
+        "401":
+          description: Access token is missing or invalid
+        "404":
+          description: Entity not found
+        "4XX":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/inline_response_4XX'
+        "5XX":
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/inline_response_5XX'
+      x-eov-operation-handler: core/controllers/WorkersController
+      x-swagger-router-controller: Workers
+    patch:
+      tags:
+      - Workers
+      description: Update a worker object
+      operationId: updateWorker
+      parameters:
+      - name: id
+        in: path
+        required: true
+        style: simple
+        explode: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Workers'
+        required: true
+      responses:
+        "200":
+          description: Entity created or OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/inline_response_201'
+        "401":
+          description: Access token is missing or invalid
+        "404":
+          description: Entity not found
+        "4XX":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/inline_response_4XX'
+        "5XX":
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/inline_response_5XX'
+      x-eov-operation-handler: core/controllers/WorkersController
+      x-swagger-router-controller: Workers
+components:
+  schemas:
+    Accounts:
+      type: object
+      properties:
+        username:
+          type: string
+        email:
+          type: string
+        type:
+          type: string
+        level:
+          type: string
+        status:
+          type: string
+      example:
+        username: jdelacruz
+        email: juandelacruz@gmail.com
+        type: worker
+        status: active
+    AccountsRequest:
+      required:
+      - email
+      - info
+      - password
+      - type
+      - username
+      type: object
+      properties:
+        password:
+          type: string
+        info:
+          type: object
+      example:
+        password: iamjuandelacruz
+        info:
+          firstname: Juan
+          lastname: Dela Cruz
+      allOf:
+      - $ref: '#/components/schemas/Accounts'
+    AccountsResponse:
+      type: object
+      properties:
+        id:
+          type: string
+      example:
+        id: 507f1f77bcf86cd799439011
+      allOf:
+      - $ref: '#/components/schemas/Accounts'
+    Companies:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+      example:
+        name: Kali
+        email: info@kali.com
+    Workers:
+      type: object
+      properties:
+        firstname:
+          type: string
+        lastname:
+          type: string
+        mobile:
+          type: string
+      example:
+        firstname: Juan
+        lastname: Dela Cruz
+        mobile: "09123456789"
+    WorkersRequest:
+      required:
+      - account_id
+      - firstname
+      - lastname
+      type: object
+      properties:
+        account_id:
+          type: string
+      example:
+        account_id: 507f1f77bcf86cd799439011
+      allOf:
+      - $ref: '#/components/schemas/Workers'
+    WorkersResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        account_id:
+          type: string
+      example:
+        id: 507f1f77bcf86cd799439011
+        account_id: 507f1f77bcf86cd799439011
+      allOf:
+      - $ref: '#/components/schemas/Workers'
+    inline_response_4XX:
+      properties:
+        status:
+          type: string
+        payload:
+          type: object
+      example:
+        status: failed
+        payload:
+          message: Message describing the error
+    inline_response_5XX:
+      properties:
+        status:
+          type: string
+        message:
+          type: string
+      example:
+        status: error
+        message: An error message
+    inline_response_201:
+      properties:
+        status:
+          type: string
+        payload:
+          type: object
+      example:
+        status: success
+        payload:
+          id: 507f1f77bcf86cd799439011
+          somedata: string
+  responses:
+    GenericSuccessResponse:
+      description: Entity created or OK
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/inline_response_201'
+    GenericFailResponse:
+      description: Bad request
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/inline_response_4XX'
+    GenericErrorResponse:
+      description: Unexpected error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/inline_response_5XX'
+    UnauthorizedErrorResponse:
+      description: Access token is missing or invalid
+    NotFoundResponse:
+      description: Entity not found
+  parameters:
+    SessionTokenParameter:
+      name: X-User-SessionToken
+      in: header
+      required: true
+      style: simple
+      explode: false
+      schema:
+        type: string
+    GenericOffsetParameter:
+      name: offset
+      in: query
+      description: The number of items to skip before starting to collect the result
+        set
+      required: false
+      style: form
+      explode: true
+      schema:
+        type: integer
+    GenericLimitParameter:
+      name: limit
+      in: query
+      description: The numbers of items to return
+      required: false
+      style: form
+      explode: true
+      schema:
+        type: integer
+  securitySchemes:
+    Bearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
