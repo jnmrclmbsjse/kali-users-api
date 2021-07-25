@@ -604,15 +604,15 @@ components:
         mobile: "09123456789"
     WorkersRequest:
       required:
-      - account_id
+      - accountId
       - firstname
       - lastname
       type: object
       properties:
-        account_id:
+        accountId:
           type: string
       example:
-        account_id: 507f1f77bcf86cd799439011
+        accountId: 507f1f77bcf86cd799439011
       allOf:
       - $ref: '#/components/schemas/Workers'
     WorkersResponse:
@@ -620,11 +620,11 @@ components:
       properties:
         id:
           type: string
-        account_id:
+        accountId:
           type: string
       example:
         id: 507f1f77bcf86cd799439011
-        account_id: 507f1f77bcf86cd799439011
+        accountId: 507f1f77bcf86cd799439011
       allOf:
       - $ref: '#/components/schemas/Workers'
     inline_response_4XX:
