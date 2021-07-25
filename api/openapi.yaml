@@ -190,7 +190,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/inline_response_5XX'
-      x-eov-operation-handler: core/controllers/UsersController
+      x-eov-operation-handler: core/controllers/AccountsController
       x-swagger-router-controller: Accounts
   /companies:
     get:
@@ -445,7 +445,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/inline_response_5XX'
-      x-eov-operation-handler: core/controllers/WorkerController
+      x-eov-operation-handler: core/controllers/WorkersController
       x-swagger-router-controller: Workers
   /workers/{id}:
     get:
