@@ -137,7 +137,7 @@ paths:
           $ref: '#/components/responses/GenericFailResponse'
         "5XX":
           $ref: '#/components/responses/GenericErrorResponse'
-      x-eov-operation-handler: core/controllers/UsersController
+      x-eov-operation-handler: core/controllers/AccountsController
       x-swagger-router-controller: Accounts
   /companies:
     get:
@@ -306,7 +306,7 @@ paths:
           $ref: '#/components/responses/GenericFailResponse'
         "5XX":
           $ref: '#/components/responses/GenericErrorResponse'
-      x-eov-operation-handler: core/controllers/WorkerController
+      x-eov-operation-handler: core/controllers/WorkersController
       x-swagger-router-controller: Workers
   /workers/{id}:
     get:
@@ -445,15 +445,15 @@ components:
         mobile: "09123456789"
     WorkersRequest:
       required:
-      - account_id
+      - accountId
       - firstname
       - lastname
       type: object
       properties:
-        account_id:
+        accountId:
           type: string
       example:
-        account_id: 507f1f77bcf86cd799439011
+        accountId: 507f1f77bcf86cd799439011
       allOf:
       - $ref: '#/components/schemas/Workers'
     WorkersResponse:
@@ -461,11 +461,11 @@ components:
       properties:
         id:
           type: string
-        account_id:
+        accountId:
           type: string
       example:
         id: 507f1f77bcf86cd799439011
-        account_id: 507f1f77bcf86cd799439011
+        accountId: 507f1f77bcf86cd799439011
       allOf:
       - $ref: '#/components/schemas/Workers'
   responses:

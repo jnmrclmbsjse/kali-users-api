@@ -37,7 +37,7 @@ exports.getWorker = function(id) {
     var examples = {};
     examples['application/json'] = {
   "id" : "507f1f77bcf86cd799439011",
-  "account_id" : "507f1f77bcf86cd799439011"
+  "accountId" : "507f1f77bcf86cd799439011"
 };
     if (Object.keys(examples).length > 0) {
       resolve(examples[Object.keys(examples)[0]]);
@@ -60,10 +60,10 @@ exports.getWorkers = function(offset,limit) {
     var examples = {};
     examples['application/json'] = [ {
   "id" : "507f1f77bcf86cd799439011",
-  "account_id" : "507f1f77bcf86cd799439011"
+  "accountId" : "507f1f77bcf86cd799439011"
 }, {
   "id" : "507f1f77bcf86cd799439011",
-  "account_id" : "507f1f77bcf86cd799439011"
+  "accountId" : "507f1f77bcf86cd799439011"
 } ];
     if (Object.keys(examples).length > 0) {
       resolve(examples[Object.keys(examples)[0]]);
